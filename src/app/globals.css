@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 96%;
+  --foreground: 0 0% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 8%;
+  --primary: 0 0% 12%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 26%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 0 0% 18%;
+  --accent-foreground: 0 0% 100%;
+  --muted: 0 0% 90%;
+  --muted-foreground: 0 0% 34%;
+  --destructive: 0 72% 47%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 74%;
+  --input: 0 0% 74%;
+  --ring: 0 0% 12%;
+  --radius: 0.25rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+@layer components {
+  .section-shell {
+    @apply container py-12 md:py-16;
+  }
+
+  .section-heading {
+    @apply max-w-3xl space-y-3;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  .wire-box {
+    @apply border border-dashed border-border bg-white;
+  }
+
+  .auto-scroll-track {
+    animation: auto-scroll-x 28s linear infinite;
+  }
+
+  .auto-scroll-track:hover {
+    animation-play-state: paused;
+  }
+
+}
+
+@keyframes auto-scroll-x {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
